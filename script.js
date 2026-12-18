@@ -79,28 +79,22 @@ const CONFIG = {
     intro: 'Be Our Guest',
     lead: 'Every love story is a gift. Come and witness how two lives, held by faith and family, become one.',
     moments: [
-      { label: 'Where it began', title: 'A Beautiful Beginning', photo: 1,
+      { label: 'Where it began', title: 'A Beautiful Beginning', photo: 0,
         text: 'Some meetings feel like coincidence until you look back and see the hand of God in them. In each other, Irene and Shams found a rare kind of peace: easy laughter, honest words and a quiet certainty that this was no accident.' },
-      { label: 'Growing together', title: 'Learning Each Other\u2019s Hearts', photo: 4,
+      { label: 'Growing together', title: 'Learning Each Other\u2019s Hearts', photo: 1,
         text: 'Through ordinary days and seasons of waiting, they chose each other again and again, in prayer, in patience and in kindness. Their love grew deep roots in faith and was cherished by two families.' },
-      { label: 'The promise', title: 'Forever, Beginning Now', photo: 3,
+      { label: 'The promise', title: 'Forever, Beginning Now', photo: 2,
         text: 'With the blessings of their families, and in loving memory of the late Mr. Abraham Kantiok and the late Mr. Isah Shamaki, Irene and Shams say yes to a lifetime together. It would be our joy to have you beside us.' }
     ],
     closing: 'Two families, one covenant, and you, right beside us.'
   },
 
   gallery: [   // order = display order. thumb sizes are real pixel sizes (no layout shift)
-    { src: 'assets/g1.webp', thumb: 'assets/g1-sm.webp', w: 520, h: 780, alt: 'Irene and Shams embracing in a rose garden' },
-    { src: 'assets/g2.webp', thumb: 'assets/g2-sm.webp', w: 560, h: 373, alt: 'Irene and Shams beside a white rose arch' },
-    { src: 'assets/g3.webp', thumb: 'assets/g3-sm.webp', w: 560, h: 700, alt: 'Shams kissing Irene\u2019s forehead on a cream sofa' },
-    { src: 'assets/g4.webp', thumb: 'assets/g4-sm.webp', w: 520, h: 780, alt: 'Irene and Shams in gold and burgundy traditional attire on a golden throne' },
-    { src: 'assets/g5.webp', thumb: 'assets/g5-sm.webp', w: 560, h: 700, alt: 'Irene and Shams in champagne tones against an arched wall' },
-    { src: 'assets/g6.webp', thumb: 'assets/g6-sm.webp', w: 560, h: 700, alt: 'Irene and Shams on a candlelit rooftop at night' },
-    { src: 'assets/g7.webp', thumb: 'assets/g7-sm.webp', w: 520, h: 650, alt: 'Irene and Shams holding hands on stone steps in burgundy and gold' },
-    { src: 'assets/g8.webp', thumb: 'assets/g8-sm.webp', w: 560, h: 613, alt: 'Irene and Shams on the beach at sunset' },
-    { src: 'assets/g9.webp', thumb: 'assets/g9-sm.webp', w: 520, h: 766, alt: 'Shams in his ceremonial dress uniform' }
+    { src: 'assets/g1.webp', thumb: 'assets/g1-sm.webp', w: 520, h: 778, alt: 'Irene in a black velvet gown with Shams in his police dress uniform' },
+    { src: 'assets/g2.webp', thumb: 'assets/g2-sm.webp', w: 520, h: 793, alt: 'Irene and Shams in matching brown and gold traditional attire' },
+    { src: 'assets/g3.webp', thumb: 'assets/g3-sm.webp', w: 520, h: 799, alt: 'Irene in purple Ankara and Shams in cream, smiling together' }
   ],
-  footerPhoto: 6,   // index into gallery
+  footerPhoto: 1,   // index into gallery
 
   toast: [
     'Lord, we thank You for the love that brought Irene and Shams together.',
@@ -526,4 +520,81 @@ const CONFIG = {
   $('#skip').addEventListener('click', () => openEnvelope(true));
   if (params.has('nointro')) { intro.hidden = true; intro.style.display = 'none'; lock(false); }
   else { lock(true); window.scrollTo(0, 0); seal.focus({ preventScroll: true }); }
+})();
+
+
+/* ---------- hero photo slider (crossfade) ---------- */
+(function () {
+  'use strict';
+  const box = document.getElementById('heroSlider'); if (!box) return;
+  const slides = Array.from(box.querySelectorAll('.hero-slide')), dotsBox = box.querySelector('.hero-dots');
+  if (slides.length < 2) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const INTERVAL = 5500; let cur = 0, timer = null;
+  const dots = slides.map((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Photo ' + (i + 1));
+    b.addEventListener('click', () => { go(i); restart(); }); dotsBox.appendChild(b); return b;
+  });
+  const paint = () => dots.forEach((b, i) => b.setAttribute('aria-selected', i === cur ? 'true' : 'false'));
+  function go(n) {
+    n = (n + slides.length) % slides.length; if (n === cur) return;
+    const prev = slides[cur], next = slides[n];
+    prev.classList.remove('is-active'); prev.classList.add('is-leaving');
+    next.classList.remove('is-leaving'); next.classList.add('is-active');
+    setTimeout(() => { if (prev !== slides[cur]) prev.classList.remove('is-leaving'); }, 1800);
+    cur = n; paint();
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function start() { if (reduce || timer) return; timer = setInterval(() => go(cur + 1), INTERVAL); }
+  function restart() { stop(); start(); }
+  paint();
+  // preload the other photos so the first fade is never blank
+  slides.forEach(s => { const im = new Image(); im.src = s.src; });
+  // wait until the envelope intro is gone, then begin
+  const intro = document.getElementById('intro');
+  const introGone = () => !intro || intro.hidden || intro.style.display === 'none';
+  const wake = setInterval(() => { if (introGone()) { clearInterval(wake); start(); } }, 300);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (introGone()) start(); });
+  // swipe on touch screens
+  let x0 = null;
+  box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+  }, { passive: true });
+})();
+
+/* ---------- gentle auto-scroll after the envelope opens ---------- */
+(function () {
+  'use strict';
+  const AUTO = { enabled: true, delayMs: 4000, pxPerSec: 40 };   // raise pxPerSec to go faster, lower to go slower
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!AUTO.enabled || reduce) return;
+  const intro = document.getElementById('intro');
+  const introGone = () => !intro || intro.hidden || intro.style.display === 'none';
+  let running = false, pos = 0, last = 0, raf = 0;
+  const maxY = () => document.documentElement.scrollHeight - window.innerHeight;
+  const jump = y => window.scrollTo({ top: y, left: 0, behavior: 'instant' });   // bypasses CSS smooth scrolling
+  function stop() {
+    if (!running) return; running = false; cancelAnimationFrame(raf);
+    ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown', 'pointerdown'].forEach(t => window.removeEventListener(t, stop));
+    window.removeEventListener('scroll', onScroll);
+  }
+  function onScroll() { if (running && Math.abs(window.scrollY - pos) > 4) stop(); }   // user dragged the scrollbar or jumped via a link
+  function tick(t) {
+    if (!running) return;
+    const dt = Math.min((t - last) / 1000, 0.1); last = t;
+    pos += AUTO.pxPerSec * dt; jump(pos);
+    if (pos >= maxY() - 1) { stop(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function begin() {
+    if (document.hidden) { setTimeout(begin, 1000); return; }
+    pos = window.scrollY; if (pos > 40) return;   // guest already scrolled on their own
+    running = true; last = performance.now();
+    ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown', 'pointerdown'].forEach(t => window.addEventListener(t, stop, { passive: true }));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    raf = requestAnimationFrame(tick);
+  }
+  const wake = setInterval(() => { if (introGone()) { clearInterval(wake); setTimeout(begin, AUTO.delayMs); } }, 300);
 })();

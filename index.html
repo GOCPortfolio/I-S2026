@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://gocportfolio.github.io/I-S2026/assets/og-image-2.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/hero-1.webp" type="image/webp">
 <link rel="preload" as="image" href="assets/envelope-card.webp" type="image/webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,8 +83,11 @@
 <div id="page">
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <div class="hero-photo">
-    <img src="assets/hero.webp" width="860" height="1075" alt="Irene and Shams seated close together on a cream sofa" fetchpriority="high" decoding="async">
+  <div class="hero-photo" id="heroSlider" aria-roledescription="carousel" aria-label="Photos of Irene and Shams">
+    <img class="hero-slide is-active" src="assets/hero-1.webp" width="722" height="1080" alt="Irene and Shams in a black velvet gown and police dress uniform" fetchpriority="high" decoding="async">
+    <img class="hero-slide" src="assets/hero-2.webp" width="708" height="1080" alt="Irene and Shams in matching brown and gold traditional attire" decoding="async">
+    <img class="hero-slide" src="assets/hero-3.webp" width="703" height="1080" alt="Irene in purple Ankara and Shams in cream, smiling together" decoding="async">
+    <div class="hero-dots" role="tablist" aria-label="Choose photo"></div>
   </div>
   <div class="hero-body">
     <p class="eyebrow" data-cfg="couple.hashtag"></p>

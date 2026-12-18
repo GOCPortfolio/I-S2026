@@ -17,7 +17,7 @@ Plain HTML, CSS and JavaScript. No build step. Live address (after publishing): 
 5. Story, toast and gift message are drafts written for you. Edit freely.
 
 ## Photos
-Gallery photos are `assets/g1.webp` ... `g9.webp` with small `-sm` versions for thumbnails. To swap one, replace both files (full ~1000px wide, small ~520px) and update `w`/`h` in CONFIG.gallery. `hero.webp` is the top photo, `envelope-card.webp` slides out of the envelope.
+Gallery photos are `assets/g1.webp` ... `g3.webp` with small `-sm` versions for thumbnails. To swap one, replace both files (full ~1000px wide, small ~520px) and update `w`/`h` in CONFIG.gallery. `hero-1.webp`, `hero-2.webp`, `hero-3.webp` are the top slider photos (crossfade every 5.5s, change `INTERVAL` at the bottom of script.js), `envelope-card.webp` slides out of the envelope.
 
 ## RSVP into Google Sheets
 1. Create a Google Sheet. Extensions > Apps Script. Paste `google-apps-script.gs`.
@@ -45,3 +45,6 @@ Then on GitHub: Settings > Pages > Source: Deploy from a branch > main / (root).
 
 ## Personal guest links
 Add `?guest=Name` (spaces as `%20`, & as `%26`), e.g. `.../I-S2026/?guest=Mama%20Joy`. It greets them on the envelope and card and pre-fills the RSVP. `?nointro` skips the envelope (for testing).
+
+## Auto-scroll
+After the envelope opens the page waits 4s, then scrolls down slowly. It stops the moment a guest touches, scrolls, clicks or presses a key. Settings (`enabled`, `delayMs`, `pxPerSec`) are in the `AUTO` object at the bottom of `script.js`.
