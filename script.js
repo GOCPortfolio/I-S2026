@@ -92,6 +92,7 @@ const CONFIG = {
   gallery: [   // order = display order. thumb sizes are real pixel sizes (no layout shift)
     { src: 'assets/g1.webp', thumb: 'assets/g1-sm.webp', w: 520, h: 778, alt: 'Irene in a black velvet gown with Shams in his police dress uniform' },
     { src: 'assets/g2.webp', thumb: 'assets/g2-sm.webp', w: 520, h: 793, alt: 'Irene and Shams in matching brown and gold traditional attire' },
+    { src: 'assets/g10.jpeg', thumb: 'assets/g10.jpeg', w: 520, h: 793, alt: 'Irene and Shams in matching brown and gold traditional attire' },
     { src: 'assets/g3.webp', thumb: 'assets/g3-sm.webp', w: 520, h: 799, alt: 'Irene in purple Ankara and Shams in cream, smiling together' }
   ],
   footerPhoto: 1,   // index into gallery
